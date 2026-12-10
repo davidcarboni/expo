@@ -13,7 +13,11 @@ import { resolveHref } from '../link/href';
 import { getCanDismiss } from '../react-navigation/core/CanDismissContext';
 import { withWarnOnceIfCalledDuringRender } from '../react-navigation/core/isRenderingComponent';
 import type { Href, RoutePath, RouteInputParams } from '../types';
-import { shouldLinkExternally } from '../utils/url';
+import {
+  getBlockedExternalHref,
+  getBlockedExternalHrefWarning,
+  shouldLinkExternally,
+} from '../utils/url';
 import { navigationRef } from './navigationRef';
 import type { RoutingIntent } from './routingQueue';
 import type {
@@ -180,6 +184,12 @@ function linkToImpl(
 
     if (href.startsWith('//') && Platform.OS !== 'web') {
       href = `https:${href}`;
+    }
+
+    const blockedHref = getBlockedExternalHref(href);
+    if (blockedHref) {
+      console.warn(getBlockedExternalHrefWarning(blockedHref));
+      return;
     }
 
     Linking.openURL(href);
