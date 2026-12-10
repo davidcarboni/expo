@@ -1,5 +1,15 @@
 # Changelog
 
+## 59.0.1
+
+### Patch Changes
+
+- Fix matching origin checks not equalising `localhost` with `127.0.0.1` and `::1` ([#55273](https://github.com/expo/expo/pull/55273) by [@kitten](https://github.com/kitten))
+- Wait for a dev server running in another process before `expo run:ios` and `expo run:android` launch the app, so it doesn't fail to connect while that server is still starting. ([#54877](https://github.com/expo/expo/pull/54877) by [@huntie](https://github.com/huntie))
+- Updated dependencies. ([#55274](https://github.com/expo/expo/pull/55274))
+  - @expo/log-box@59.0.1
+  - @expo/router-server@59.0.1
+
 ## 59.0.0
 
 ### Major Changes
